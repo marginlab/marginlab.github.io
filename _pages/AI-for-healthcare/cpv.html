@@ -1,7 +1,7 @@
 ---
 title: "CPV | MARGIN Lab"
 layout: textlay
-excerpt: "CPV — Same Video, Same Patient: Cross-Patient Concept Views for Surgical Video Encoders"
+excerpt: "CPV — Same Video, Same Patient: Cross-Patient Concept Views for Surgical Vision Encoders"
 sitemap: false
 permalink: /AI-for-healthcare/cpv/
 breadcrumb:
@@ -12,7 +12,7 @@ breadcrumb:
 ---
 
 <h2><span style="color: #8C1D40;"><strong>CPV</strong></span></h2>
-<p style="font-size: 1.05em; color: #555; margin-top: -4px;">Same Video, Same Patient: Cross-Patient Concept Views for Surgical Video Encoders</p>
+<p style="font-size: 1.05em; color: #555; margin-top: -4px;">Same Video, Same Patient: Cross-Patient Concept Views for Surgical Vision Encoders</p>
 
 <p class="pub-authors" style="color:#555;font-size:0.95em;margin-bottom:2px;">
 Jiajun Cheng, Shan Lin
@@ -34,7 +34,7 @@ Arizona State University
 
 <h3><span style="color: #8C1D40;"><strong>Abstract</strong></span></h3>
 <p>
-Surgical video encoders are pretrained with self-supervision or with the narration of surgical lectures, and they are judged on benchmarks with labels from many patients. There, it is enough that the features contain the needed information; with labels from a few patients, the information also has to be easy to read out. We analyse which information dominates the features of 14 encoders with the concept preference <em>W</em>: whether a clip lies nearer to the same surgical concept in another patient or to a different concept in the same patient. The patient wins in 51 of 56 encoder&ndash;benchmark pairs, and the standard probe does not show it. We propose <strong>cross-patient concept views (CPV)</strong>, which fine-tune a pretrained encoder with a JEPA objective on pairs of clips that share a concept, selected by the narration of surgical videos, but come from different videos and uploaders; the encoder never sees text. On three surgical self-supervised encoders, CPV raises <em>W</em> on all 12 encoder&ndash;benchmark pairs, improves 29 of 33 official metrics, and helps in 45 of 48 settings with one to eight labelled patients. Aligning the same clips with their captions loses what the captions leave out: CPV is ahead of alignment in 29 of 30 comparisons on labels the narration never names.
+Surgical vision encoders are pretrained with self-supervision or with the narration of surgical lectures, and they are judged on benchmarks with labels from many patients. There, it is enough that the features contain the needed information; with labels from a few patients, the information also has to be easy to read out. We analyse which information dominates the features of 14 encoders with the concept preference <em>W</em>: whether a clip lies nearer to the same surgical concept in another patient or to a different concept in the same patient. The patient wins in 51 of 56 encoder&ndash;benchmark pairs, and the standard probe does not show it. We propose <strong>cross-patient concept views (CPV)</strong>, which fine-tune a pretrained encoder with a JEPA objective on pairs of clips that share a concept, selected by the narration of surgical videos, but come from different videos and uploaders; the encoder never sees text. On three surgical self-supervised encoders, CPV raises <em>W</em> on all 12 encoder&ndash;benchmark pairs, improves 29 of 33 official metrics, and helps in 45 of 48 settings with one to eight labelled patients. Aligning the same clips with their captions loses what the captions leave out: CPV is ahead of alignment in 29 of 30 comparisons on labels the narration never names.
 </p>
 
 <hr />
