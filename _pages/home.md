@@ -21,8 +21,12 @@ We develop machine learning and robotic systems to support robotic-assisted and 
 
     <!-- Items -->
     <div class="carousel-inner" markdown="0">
-        <div class="item active">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/slider7001400/FURI_Fall2026.jpg" alt="Fall 2026 ASU FURI poster presentation" />
+        <div class="item active" style="container-type:inline-size;">
+            <img src="{{ site.url }}{{ site.baseurl }}/images/slider7001400/FURI_Fall2026.jpg" alt="Juha Choi at the Fall 2026 ASU FURI poster presentation" />
+            <div style="position:absolute;top:4%;left:2.5%;width:39%;background:rgba(0,0,0,0.5);color:#fff;padding:0.6em 0.8em;border-radius:5px;text-align:left;line-height:1.3;font-size:11px;font-size:clamp(9px,2cqw,16px);">
+                <div style="font-weight:700;font-size:1.15em;color:#FFC627;margin-bottom:0.2em;">ASU FURI &middot; Fall 2026</div>
+                <div><strong>Juha Choi</strong> completed the FURI program and presented the <a href="{{ site.baseurl }}/AI-for-healthcare/pra/" style="color:#fff;text-decoration:underline;">PRA paper</a> on surgical skill assessment.</div>
+            </div>
         </div>
         <div class="item">
             <img src="{{ site.url }}{{ site.baseurl }}/images/slider7001400/RoboSoft2026.png" alt="Slide 1" />
