@@ -1,7 +1,7 @@
 ---
 title: "CPV | MARGIN Lab"
 layout: textlay
-excerpt: "CPV — Same Video, Same Patient: Cross-Patient Concept Views for Surgical Vision Encoders"
+excerpt: "CPV — Cross-Patient Concept Views for Surgical Vision Encoders"
 sitemap: false
 permalink: /AI-for-healthcare/cpv/
 breadcrumb:
@@ -12,7 +12,7 @@ breadcrumb:
 ---
 
 <h2><span style="color: #8C1D40;"><strong>CPV</strong></span></h2>
-<p style="font-size: 1.05em; color: #555; margin-top: -4px;">Same Video, Same Patient: Cross-Patient Concept Views for Surgical Vision Encoders</p>
+<p style="font-size: 1.05em; color: #555; margin-top: -4px;">Cross-Patient Concept Views for Surgical Vision Encoders</p>
 
 <p class="pub-authors" style="color:#555;font-size:0.95em;margin-bottom:2px;">
 Jiajun Cheng, Shan Lin
@@ -27,14 +27,14 @@ Arizona State University
 
 <figure style="margin: 22px 0 28px;">
   <img src="{{ site.baseurl }}/images/projects/cpv/cpv_teaser.png" alt="Concept preference W against recognition for surgical self-supervised encoders, language-supervised encoders, and encoders after CPV" style="width:100%;max-width:960px;display:block;margin:0 auto;border:1px solid #e6e8ee;border-radius:6px;box-shadow:none;" />
-  <figcaption style="text-align:left;font-size:0.88em;color:#666;margin-top:8px;max-width:960px;margin-left:auto;margin-right:auto;"><strong>(a)</strong> Surgical self-supervised pretraining lowers the concept preference <em>W</em> below the general encoder of the same architecture; <strong>(b)</strong> richer language supervision raises <em>W</em>, but recognition stays below the strongest encoders; <strong>(c)</strong> CPV raises both, from the SurgeNetXL encoders and OmniRAS. <em>x</em>: <em>W</em> on SAR-RARP50 and GynSurg, the two benchmarks that no encoder saw in pretraining. <em>y</em>: recognition with all labels, the normalised mean of the 11 official linear-probe metrics (0: untrained ViT-L; 100: best of 12 reference encoders).</figcaption>
+  <figcaption style="text-align:left;font-size:0.88em;color:#666;margin-top:8px;max-width:960px;margin-left:auto;margin-right:auto;"><strong>(a)</strong> Surgical self-supervised pretraining lowers the concept preference <em>W</em> below the general encoder of the same architecture; <strong>(b)</strong> richer language supervision raises <em>W</em>, but recognition stays below the strongest encoders; <strong>(c)</strong> CPV raises both, from the SurgeNetXL encoders and OmniRAS. <em>x</em>: <em>W</em> on SAR-RARP50 and GynSurg, the two benchmarks that no encoder saw in pretraining. <em>y</em>: recognition with all labels, the normalised mean of the 11 official linear-probe metrics (0: untrained ViT-L; 100: best of nine reference encoders).</figcaption>
 </figure>
 
 <hr />
 
 <h3><span style="color: #8C1D40;"><strong>Abstract</strong></span></h3>
 <p>
-Surgical vision encoders are pretrained with self-supervision or with the narration of surgical lectures, and they are judged on benchmarks with labels from many patients. There, it is enough that the features contain the needed information; with labels from a few patients, the information also has to be easy to read out. We analyse which information dominates the features of 14 encoders with the concept preference <em>W</em>: whether a clip lies nearer to the same surgical concept in another patient or to a different concept in the same patient. The patient wins in 51 of 56 encoder&ndash;benchmark pairs, and the standard probe does not show it. We propose <strong>cross-patient concept views (CPV)</strong>, which fine-tune a pretrained encoder with a JEPA objective on pairs of clips that share a concept, selected by the narration of surgical videos, but come from different videos and uploaders; the encoder never sees text. On three surgical self-supervised encoders, CPV raises <em>W</em> on all 12 encoder&ndash;benchmark pairs, improves 29 of 33 official metrics, and helps in 45 of 48 settings with one to eight labelled patients. Aligning the same clips with their captions loses what the captions leave out: CPV is ahead of alignment in 29 of 30 comparisons on labels the narration never names.
+Surgical vision encoders are pretrained with self-supervision or with the narration of surgical lectures, and they are judged on benchmarks with labels from many patients. There, it is enough that the features contain the needed information; with labels from a few patients, the information also has to be easy to read out. We analyse which information dominates the features of 11 encoders with the concept preference <em>W</em>: whether a clip lies nearer to the same surgical concept in another patient or to a different concept in the same patient. On four benchmarks, the patient wins in 39 of the 44 encoder&ndash;benchmark pairs, and the standard probe does not show it. We propose <strong>cross-patient concept views (CPV)</strong>, which fine-tune a pretrained encoder with a JEPA objective on pairs of clips that share a concept, selected by the narration of surgical videos, but come from different videos and uploaders; the encoder never sees text. From each of the three surgical self-supervised encoders among the 11, CPV raises <em>W</em> on all four benchmarks and improves 8, 11 and 10 of the 11 official metrics; with labels from only one to eight patients, it is above its starting encoder in 67 of 72 cases (three encoders &times; six metrics &times; four label budgets). Aligning the same clips with their captions helps in fewer cases (56) and loses part of what the captions leave out: on the two metrics whose labels the narration almost never names, CPV is above alignment in 10, 9 and 10 of the 10 comparisons per encoder (two metrics &times; five label budgets).
 </p>
 
 <hr />
@@ -73,23 +73,33 @@ Surgical vision encoders are pretrained with self-supervision or with the narrat
   </thead>
   <tbody>
     <tr><td style="padding:6px 14px;" rowspan="3">SurgeNetXL-DINOv2</td><td style="padding:6px 14px;color:#666;">starting encoder</td><td style="text-align:right;padding:6px 14px;">0.10</td><td style="text-align:right;padding:6px 14px;">53.2</td></tr>
-    <tr><td style="padding:6px 14px;color:#666;">+ video&ndash;text alignment</td><td style="text-align:right;padding:6px 14px;">0.25</td><td style="text-align:right;padding:6px 14px;">54.3</td></tr>
-    <tr style="border-bottom:1px solid #e6e8ee;"><td style="padding:6px 14px;"><strong>+ CPV</strong></td><td style="text-align:right;padding:6px 14px;"><strong>0.36</strong></td><td style="text-align:right;padding:6px 14px;"><strong>55.0</strong></td></tr>
+    <tr><td style="padding:6px 14px;color:#666;">+ video&ndash;text alignment</td><td style="text-align:right;padding:6px 14px;">0.25</td><td style="text-align:right;padding:6px 14px;">54.0</td></tr>
+    <tr style="border-bottom:1px solid #e6e8ee;"><td style="padding:6px 14px;"><strong>+ CPV</strong></td><td style="text-align:right;padding:6px 14px;"><strong>0.37</strong></td><td style="text-align:right;padding:6px 14px;"><strong>55.0</strong></td></tr>
     <tr><td style="padding:6px 14px;" rowspan="3">SurgeNetXL-DINOv3</td><td style="padding:6px 14px;color:#666;">starting encoder</td><td style="text-align:right;padding:6px 14px;">0.40</td><td style="text-align:right;padding:6px 14px;">52.5</td></tr>
-    <tr><td style="padding:6px 14px;color:#666;">+ video&ndash;text alignment</td><td style="text-align:right;padding:6px 14px;">0.46</td><td style="text-align:right;padding:6px 14px;">54.1</td></tr>
-    <tr style="border-bottom:1px solid #e6e8ee;"><td style="padding:6px 14px;"><strong>+ CPV</strong></td><td style="text-align:right;padding:6px 14px;"><strong>0.57</strong></td><td style="text-align:right;padding:6px 14px;"><strong>54.8</strong></td></tr>
-    <tr><td style="padding:6px 14px;" rowspan="3">OmniRAS<sup>&dagger;</sup></td><td style="padding:6px 14px;color:#666;">starting encoder</td><td style="text-align:right;padding:6px 14px;">0.38</td><td style="text-align:right;padding:6px 14px;">51.4</td></tr>
+    <tr><td style="padding:6px 14px;color:#666;">+ video&ndash;text alignment</td><td style="text-align:right;padding:6px 14px;">0.46</td><td style="text-align:right;padding:6px 14px;">54.0</td></tr>
+    <tr style="border-bottom:1px solid #e6e8ee;"><td style="padding:6px 14px;"><strong>+ CPV</strong></td><td style="text-align:right;padding:6px 14px;"><strong>0.57</strong></td><td style="text-align:right;padding:6px 14px;"><strong>54.6</strong></td></tr>
+    <tr><td style="padding:6px 14px;" rowspan="3">OmniRAS</td><td style="padding:6px 14px;color:#666;">starting encoder</td><td style="text-align:right;padding:6px 14px;">0.38</td><td style="text-align:right;padding:6px 14px;">51.4</td></tr>
     <tr><td style="padding:6px 14px;color:#666;">+ video&ndash;text alignment</td><td style="text-align:right;padding:6px 14px;">0.52</td><td style="text-align:right;padding:6px 14px;">55.2</td></tr>
     <tr style="border-bottom:2px solid #8C1D40;"><td style="padding:6px 14px;"><strong>+ CPV</strong></td><td style="text-align:right;padding:6px 14px;"><strong>0.60</strong></td><td style="text-align:right;padding:6px 14px;"><strong>55.9</strong></td></tr>
   </tbody>
 </table>
 </div>
-<p style="font-size:0.88em;color:#666;max-width:760px;margin:0 auto 22px;">Mean over CholecT50, SAR-RARP50, MultiBypass140 and GynSurg; frozen encoder, standard linear probe with all training videos. Alignment and CPV: mean over three training seeds (<sup>&dagger;</sup>one seed).</p>
+<p style="font-size:0.88em;color:#666;max-width:760px;margin:0 auto 22px;">Mean over CholecT50, SAR-RARP50, MultiBypass140 and GynSurg; frozen encoder, standard linear probe with all training videos.</p>
 
 <figure style="margin: 18px 0 28px;">
   <img src="{{ site.baseurl }}/images/projects/cpv/cpv_named.png" alt="Change of each official metric from the starting encoder for CPV and video-text alignment, ordered by how often the narration names the labels" loading="lazy" style="width:100%;max-width:960px;display:block;margin:0 auto;border:1px solid #e6e8ee;border-radius:6px;box-shadow:none;" />
-  <figcaption style="text-align:left;font-size:0.88em;color:#666;margin-top:8px;max-width:960px;margin-left:auto;margin-right:auto;">On labels that the narration never names, alignment falls below its starting encoder and CPV stays close to it; more labels do not close the gap. <strong>(a)</strong> Change of each official metric from the starting encoder with all labels (bar: mean over the three starting encoders; markers: each of them); metrics are ordered by how often the narration names their labels. <strong>(b)</strong> The two never-named benchmark metrics with the read-out trained on 1, 2, 4 or 8 labelled videos or on all; number: cases with CPV above alignment (29 of 30 in total).</figcaption>
+  <figcaption style="text-align:left;font-size:0.88em;color:#666;margin-top:8px;max-width:960px;margin-left:auto;margin-right:auto;">On labels that the narration never names, alignment falls below its starting encoder and CPV stays close to it; more labels do not close the gap. <strong>(a)</strong> Change of each official metric from the starting encoder with all labels, on the normalised scale of the first figure (bar: mean over the three starting encoders; markers: each of them); metrics are ordered by how often the narration names their labels. <strong>(b)</strong> The three never-named metrics of (a) with the read-out trained on 1, 2, 4 or 8 labelled videos or on all; number: cases with CPV above alignment, of the nine at each label budget (three metrics &times; three starting encoders); 42 of 45 over the five budgets. Cataract: phase F1 on Cataract-LMM, a specialty outside the narration.</figcaption>
 </figure>
+
+<hr />
+
+<h3><span style="color: #8C1D40;"><strong>Citation</strong></span></h3>
+<pre style="background:#f7f8fb;border:1px solid #e6e8ee;border-radius:6px;padding:14px 16px;font-size:0.85em;line-height:1.55;overflow-x:auto;color:#1d2230;"><code>@article{cheng2026cpv,
+  title={Cross-Patient Concept Views for Surgical Vision Encoders},
+  author={Cheng, Jiajun and Lin, Shan},
+  journal={arXiv preprint arXiv:2612.46327},
+  year={2026}
+}</code></pre>
 
 <hr />
 
